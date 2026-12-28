@@ -1,6 +1,6 @@
 # RK3568 + STM32F103 智能网关控制系统
 
-基于 RK3568（上位机网关）+ STM32F103C8T6（FreeRTOS 下位机）+ ZigBee（DL-30 点对点透传）+ MQTT（ESP8266 + Mosquitto）+ GStreamer + Mongoose + SQLite + YAML + Web + QT5 的完整物联网监控与控制系统。
+RK3568 上运行 Linux 网关，STM32F103C8T6 作为 FreeRTOS 节点。DL-30 用于 ZigBee 透传，ESP8266 连接 MQTT。Qt 5 和 Web 客户端负责查看数据、下发控制；网关还包含视频采集和本地存储。
 
 ## 目录结构
 
@@ -17,9 +17,11 @@
 - `web_client/`：网页端监控界面（`index.html` / `style.css` / `app.js`）
 - `qt_client/`：Qt 5.14 桌面/嵌入式客户端工程（已验证 MinGW 编译通过）
 - `tools/`：`pc_simulator_server.py`（PC 联调模拟网关）、`dl30_config_helper.py`（DL-30 配置与测通工具）
-- `docs/硬件接线与连通测试指南.md`：完整引脚接线图、DL-30 配置步骤及 6 步联调测试方法
+- `docs/硬件接线与连通测试指南.md`：引脚接线、DL-30 配置和联调步骤
 
 ## 快速体验（Windows PC 模拟联调）
+
+当前模拟器与新版客户端的 `/api/status` 和控制参数格式尚未完全对齐，可能出现页面离线或控制状态未更新。无板演示不能替代板端联调。
 
 ```powershell
 python tools\pc_simulator_server.py
